@@ -1,109 +1,154 @@
 <!doctype html>
-<html lang="de">
+<html lang="tr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>🎉 Geburtstags-Systemcheck</title>
-  <style>
-    body{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#0b0f19;color:#e7e9ee;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center}
-    .card{max-width:720px;width:92%;background:#121a2a;border:1px solid #22304d;border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-    h1{margin:0 0 10px;font-size:1.6rem}
-    p{line-height:1.5}
-    .bar{height:10px;background:#0b0f19;border-radius:999px;overflow:hidden;border:1px solid #22304d}
-    .fill{height:100%;width:0%}
-    button{background:#2a64ff;color:white;border:none;border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer}
-    button:active{transform:translateY(1px)}
-    .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-    .pill{padding:8px 10px;border:1px solid #22304d;border-radius:999px;background:#0b0f19;color:#c7d2fe;font-size:.9rem}
-    .log{background:#0b0f19;border:1px solid #22304d;border-radius:12px;padding:12px;margin-top:14px;font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;font-size:.92rem;white-space:pre-wrap}
-    .tiny{opacity:.8;font-size:.9rem}
-    .good{color:#7CFF9E}
-    .warn{color:#FFD36A}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>35 Yaş – Resmen Efsane</title>
+<style>
+  body{
+    margin:0; font-family:system-ui, Arial;
+    background:linear-gradient(135deg,#111827,#1f2937,#0b1020);
+    color:#e5e7eb; min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center;
+  }
+  .card{
+    width:min(720px,92%); background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:22px; padding:26px 22px;
+    box-shadow:0 18px 50px rgba(0,0,0,.45);
+    backdrop-filter: blur(8px);
+  }
+  h1{margin:0 0 10px; font-size:1.6rem;}
+  .sub{opacity:.9; line-height:1.5}
+  .bigNumber{font-size:4.2rem; font-weight:900; margin:10px 0; letter-spacing:2px;}
+  .btnRow{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;}
+  button{
+    padding:12px 16px; border:none; border-radius:14px;
+    background:#ff4d6d; color:white; font-weight:800; cursor:pointer;
+  }
+  button.secondary{background:#3b82f6;}
+  button.ghost{background:transparent; border:1px solid rgba(255,255,255,0.18); color:#e5e7eb;}
+  button:active{transform:translateY(1px)}
+  .box{
+    margin-top:16px; background:rgba(0,0,0,0.25);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:16px; padding:14px;
+  }
+  .quote{font-size:1.15rem; line-height:1.55}
+  .tiny{opacity:.8; font-size:.92rem}
+  .hidden{display:none}
+</style>
 </head>
 <body>
-  <div class="card">
-    <h1>✅ Geburtstags-Systemcheck wurde gestartet…</h1>
-    <p class="tiny">Bitte QR-Code nicht schließen. Wir prüfen: Humorlevel, Kuchenintegrität, Party-API.</p>
 
-    <div class="bar" aria-label="Fortschritt">
-      <div class="fill" id="fill"></div>
+<div class="card">
+  <h1>🎂 Doğum Günü Sistemi Başlatılıyor…</h1>
+  <p class="sub">Bu sayfa biraz ciddiyetsiz olabilir. Hazır mısın?</p>
+
+  <div id="pre">
+    <div class="btnRow">
+      <button onclick="reveal()">Hazırım 😌</button>
+      <button class="ghost" onclick="reveal()">Hadi bakalım 🙄</button>
     </div>
-
-    <div class="row">
-      <span class="pill">Modul: 🎂 CakeCore</span>
-      <span class="pill">Modul: 🥳 PartyDriver</span>
-      <span class="pill">Modul: 🧠 WitzRAM</span>
-    </div>
-
-    <div class="log" id="log">[init] Verbindung zur Geburtstagseinheit…</div>
-
-    <div class="row">
-      <button id="btn">Scan abschließen</button>
-      <button id="confetti">Konfetti testen</button>
-    </div>
-
-    <p id="msg" style="margin-top:14px;"></p>
+    <p class="tiny" style="margin-top:12px;">Uyarı: Sarkazm içerebilir.</p>
   </div>
 
+  <div id="main" class="hidden">
+    <div class="bigNumber">35</div>
+    <h1>İYİ Kİ DOĞDUN! 🥳</h1>
+    <p class="sub">
+      35 yaş:  
+      Ne tam genç, ne tam “teyze modu”.  
+      Ama kesinlikle karizma seviyesi yüksek.
+    </p>
+
+    <div class="box">
+      <div class="quote" id="quote">“35 yaşındasın ama ruhun hâlâ WiFi gibi: her yerde.”</div>
+      <div class="btnRow">
+        <button class="secondary" onclick="newQuote()">Bir tane daha laf at 😏</button>
+        <button class="ghost" onclick="confetti()">Konfeti at</button>
+      </div>
+      <p class="tiny" style="margin-top:10px;">Tatlı sarkazm modu: aktif ✅</p>
+    </div>
+
+    <div class="box">
+      <h2 style="margin:0 0 8px; font-size:1.1rem;">🎭 Bahane Üretici (35 yaş özel)</h2>
+      <div class="quote" id="excuse">“Bugün olmaz. Ben 35’im ve seçiciyim.”</div>
+      <div class="btnRow">
+        <button onclick="newExcuse()">Yeni bahane üret</button>
+        <button class="ghost" onclick="copyText()">Kopyala</button>
+      </div>
+      <p class="tiny" id="copied" style="margin-top:8px;"></p>
+    </div>
+  </div>
+</div>
+
 <script>
-  const fill = document.getElementById("fill");
-  const log = document.getElementById("log");
-  const msg = document.getElementById("msg");
-  const btn = document.getElementById("btn");
+const quotes = [
+  "“35 yaşındasın ama ruhun hâlâ WiFi gibi: her yerde.”",
+  "“Artık genç değilsin… ama hâlâ efsanesin.”",
+  "“35: Hem akıllı, hem sabırsız, hem haklı.”",
+  "“Yaş aldın ama seviye atladın.”",
+  "“Artık ‘Ben bilirim’ deme yaşına resmen girdin.”",
+  "“35 yaş: Dramaya tolerans -100.”",
+  "“Genç görünmek değil, iyi görünmek önemli. Sen ikisini de yapıyorsun.”",
+  "“35: Kalite dönemi.”"
+];
 
-  const lines = [
-    "[check] Humorlevel… OK ✅",
-    "[check] Kuchenintegrität… stabil ✅",
-    "[check] Party-API… antwortet ✅",
-    "[warn] Achtung: Heute sind Extra-Umarmungen aktiviert 🫂",
-    "[done] System bereit."
-  ];
+const excuses = [
+  "“Bugün olmaz. Ben 35’im ve seçiciyim.”",
+  "“Enerjim var ama harcamam.”",
+  "“Bunu gelecekteki ben halleder.”",
+  "“Olabilir… ama istemiyorum.”",
+  "“Benim yaşımda insanlar böyle şeyler yapmaz.”",
+  "“Yapabilirim ama prensip meselesi.”",
+  "“Ruhum genç ama dizlerim toplantıda.”",
+  "“Şu an karizma yapıyorum, meşgulüm.”"
+];
 
-  let p = 0;
-  function tick(){
-    p = Math.min(100, p + Math.floor(Math.random()*13)+7);
-    fill.style.width = p + "%";
-    fill.style.background = p < 80 ? "#FFD36A" : "#7CFF9E";
-    if (p === 100) {
-      msg.innerHTML = "<span class='good'>🎉 Erfolg!</span> Zugriff freigeschaltet: <b>Du bist heute offiziell VIP.</b><br>Passwort: <b>KUCHEN</b> 😄";
-      btn.textContent = "Nochmal scannen (für mehr Spaß)";
-    }
+function reveal(){
+  document.getElementById("pre").classList.add("hidden");
+  document.getElementById("main").classList.remove("hidden");
+  confetti();
+  newQuote();
+}
+
+function newQuote(){
+  document.getElementById("quote").textContent = quotes[Math.floor(Math.random()*quotes.length)];
+}
+
+function newExcuse(){
+  document.getElementById("excuse").textContent = excuses[Math.floor(Math.random()*excuses.length)];
+  document.getElementById("copied").textContent = "";
+}
+
+function confetti(){
+  for(let i=0;i<90;i++){
+    const s = document.createElement("span");
+    s.textContent = ["🎉","✨","💖","🥂","🎈","😌","😈"][Math.floor(Math.random()*7)];
+    s.style.position="fixed";
+    s.style.left=(Math.random()*100)+"vw";
+    s.style.top="-12px";
+    s.style.fontSize=(Math.random()*22+14)+"px";
+    s.style.transition="transform 2.2s linear, opacity 2.2s linear";
+    document.body.appendChild(s);
+    requestAnimationFrame(()=>{
+      s.style.transform = `translateY(110vh) rotate(${Math.random()*720}deg)`;
+      s.style.opacity = "0";
+    });
+    setTimeout(()=>s.remove(),2200);
   }
+}
 
-  function run(){
-    log.textContent = "[init] Verbindung zur Geburtstagseinheit…\n";
-    msg.textContent = "";
-    fill.style.width = "0%";
-    p = 0;
-    let i = 0;
-    const interval = setInterval(() => {
-      tick();
-      if (i < lines.length) log.textContent += lines[i++] + "\n";
-      if (p === 100) clearInterval(interval);
-    }, 550);
+async function copyText(){
+  const text = document.getElementById("excuse").textContent.replace(/^“|”$/g,"");
+  try{
+    await navigator.clipboard.writeText(text);
+    document.getElementById("copied").textContent = "✅ Kopyalandı. Sorumluluk kabul edilmez.";
+  }catch(e){
+    document.getElementById("copied").textContent = "😅 Otomatik kopyalama olmadı, manuel seç.";
   }
-
-  btn.addEventListener("click", run);
-
-  // mini konfetti (ohne libs)
-  document.getElementById("confetti").addEventListener("click", () => {
-    for (let i=0;i<70;i++){
-      const s = document.createElement("span");
-      s.textContent = ["✨","🎉","💥","🟡","🟣","🟢"][Math.floor(Math.random()*6)];
-      s.style.position="fixed";
-      s.style.left=(Math.random()*100)+"vw";
-      s.style.top="-10px";
-      s.style.fontSize=(Math.random()*18+10)+"px";
-      s.style.transition="transform 1.2s linear, opacity 1.2s linear";
-      document.body.appendChild(s);
-      requestAnimationFrame(()=>{ s.style.transform=`translateY(110vh) rotate(${Math.random()*720}deg)`; s.style.opacity="0"; });
-      setTimeout(()=>s.remove(), 1300);
-    }
-  });
-
-  // auto-start
-  run();
+}
 </script>
+
 </body>
 </html>
